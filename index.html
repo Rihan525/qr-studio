@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101126">
+    <meta name="description" content="Create, customize and scan QR codes easily.">
+    <title>QR Studio - QR Code Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="app-header">
+        <div class="brand-icon">✦</div>
+        <div>
+            <h1>QR Studio</h1>
+            <p>Create. Customize. Share.</p>
+        </div>
+    </header>
+
+    <div class="tabs">
+        <button class="tab active" data-tab="generate">Create QR</button>
+        <button class="tab" data-tab="scan">Scan QR</button>
+        <button class="tab" data-tab="history">History</button>
+    </div>
+
+    <!-- GENERATOR SECTION -->
+    <section id="generate" class="section active">
+
+        <h2>Create Your QR Code</h2>
+        <p class="subtitle">Choose a type and create your QR instantly.</p>
+
+        <label for="qrType">QR Code Type</label>
+        <select id="qrType">
+            <option value="text">Text / Website</option>
+            <option value="instagram">Instagram</option>
+            <option value="whatsapp">WhatsApp</option>
+            <option value="upi">UPI Payment</option>
+        </select>
+
+        <div id="standardFields">
+            <label for="qrText">Enter Text or Website URL</label>
+            <textarea id="qrText" placeholder="Enter your text or URL..."></textarea>
+        </div>
+
+        <div id="instagramFields" hidden>
+            <label for="instagramUsername">Instagram Username</label>
+            <input id="instagramUsername" placeholder="Example: rihan_9932">
+        </div>
+
+        <div id="whatsappFields" hidden>
+            <label for="whatsappNumber">WhatsApp Number</label>
+            <input id="whatsappNumber" type="tel" placeholder="91XXXXXXXXXX">
+            <label for="whatsappMessage">Message (Optional)</label>
+            <input id="whatsappMessage" placeholder="Hello!">
+        </div>
+
+        <div id="upiFields" hidden>
+            <label for="upiId">UPI ID</label>
+            <input id="upiId" placeholder="yourname@upi">
+            <label for="upiName">Payee Name</label>
+            <input id="upiName" placeholder="Your Name">
+            <label for="upiAmount">Amount (Optional)</label>
+            <input id="upiAmount" type="number" min="1" step="0.01" placeholder="100">
+        </div>
+
+        <div class="customize">
+            <h3>Customize QR</h3>
+
+            <div class="color-row">
+                <div>
+                    <label for="qrColor">QR Color</label>
+                    <input type="color" id="qrColor" value="#111827">
+                </div>
+
+                <div>
+                    <label for="bgColor">Background Color</label>
+                    <input type="color" id="bgColor" value="#ffffff">
+                </div>
+            </div>
+
+            <label for="logoInput">Add Your Logo (Optional)</label>
+            <input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp">
+        </div>
+
+        <button id="generateBtn" class="primary-btn">
+            ✦ Generate QR Code
+        </button>
+
+        <div id="qrResult"></div>
+
+        <div class="result-actions">
+            <button id="downloadBtn" hidden>Download QR</button>
+            <button id="shareBtn" hidden>Share QR</button>
+        </div>
+
+    </section>
+
+    <!-- SCANNER SECTION -->
+    <section id="scan" class="section">
+
+        <h2>QR Code Scanner</h2>
+        <p class="subtitle">Scan any QR code using your camera.</p>
+
+        <div id="reader"></div>
+
+        <button id="startScanBtn" class="primary-btn">
+            Start Camera Scanner
+        </button>
+
+        <button id="stopScanBtn" hidden>
+            Stop Scanner
+        </button>
+
+        <div id="scanResult" class="scan-result">
+            Scanned result will appear here.
+        </div>
+
+        <button id="copyScanBtn" hidden>Copy Result</button>
+
+    </section>
+
+    <!-- HISTORY SECTION -->
+    <section id="history" class="section">
+
+        <h2>QR History</h2>
+        <p class="subtitle">Your recently generated QR codes.</p>
+
+        <div id="historyList">
+            <p class="empty-message">No QR history yet.</p>
+        </div>
+
+        <button id="clearHistoryBtn" class="danger-btn">
+            Clear History
+        </button>
+
+    </section>
+
+    <footer>
+        <p>Made with ❤️ by QR Studio</p>
+        <span>Simple • Fast • Free</span>
+    </footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
